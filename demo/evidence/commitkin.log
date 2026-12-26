@@ -1,0 +1,55 @@
+Commitkin production check | Selected consumer Actions output
+https://github.com/commitkin/demo-numpy/pull/1/checks?check_run_id=160408429837
+Commitkin App 2043789 | check 160408429837 | regression / candidate_failed
+Run 01a2b029-b107-73d0-8e3c-837c330371f6 | execution 01a2b029-b109-7549-8959-bad2435ad00c
+Consumer Actions run 51883582137 | job 160408447593
+Producer commitkin/demo-numpy
+Base df669c323570d0d1a8fedd2b8debac36c10814db
+Head 5caf5aae8c7704e4d1e0ed4140f7d2536d02cf12
+Proposed merge 57351501f5d6b4823df11a591131e686b712885f
+Consumer commitkin/demo-scikit-learn at 3cfabf6cddd529ea3ad3c3888bc0d2bae9c96c2d
+NumPy 2.4.4 in requirements.txt replaced with each offline source wheel
+linux/amd64 | SKLEARN_WARNINGS_AS_ERRORS=1
+python -m pytest sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages
+One attempt per side. No retries. Setup chatter, full tracebacks, color and timestamps omitted.
+
+Base
+Created wheel for numpy: filename=numpy-2.6.0.dev0-cp312-cp312-linux_x86_64.whl size=6878239 sha256=d65454d092fe5601f558310879c40ef90b22388c7512680c8e9d363e256c5274
+Successfully uninstalled numpy-2.4.4
+Successfully installed numpy-2.6.0.dev0
+bfdff9dd8c9dfe7bc11ebf167973c4a02a650b136f58982d69d6f7218665c3f6  sklearn/ensemble/_gradient_boosting.pyx
+8157e3e22d5b269a0fcc97cbb338549edb199426fb56b90bdcb63a8c32fa9046  sklearn/ensemble/_gradient_boosting.cpython-312-x86_64-linux-gnu.so
+NumPy 2.6.0.dev0 /tmp/commitkin-venv/lib/python3.12/site-packages/numpy/__init__.py
+scikit-learn 1.10.dev0 /work/commitkin-demo-scikit-learn-3cfabf6/sklearn/ensemble/_gradient_boosting.cpython-312-x86_64-linux-gnu.so
+COMMITKIN_PACKAGE {"installed": "d65454d092fe5601f558310879c40ef90b22388c7512680c8e9d363e256c5274", "artifact": "d65454d092fe5601f558310879c40ef90b22388c7512680c8e9d363e256c5274", "dependencies": "589869e430feb5d3f570b0e2933c25c153a4a9a3cc38f5a16046a47ecc602086"}
+COMMITKIN_TEST_START
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0
+collected 2 items
+============================== 2 passed in 0.47s ===============================
+COMMITKIN_RESULTS {"passed": 2, "failures": []}
+
+Proposed merge
+Created wheel for numpy: filename=numpy-2.6.0.dev0-cp312-cp312-linux_x86_64.whl size=6878497 sha256=8178987502454dd9abf1b5237fd9bee857337e3b4010195662f7ad9a7d6f053a
+Successfully uninstalled numpy-2.4.4
+Successfully installed numpy-2.6.0.dev0
+bfdff9dd8c9dfe7bc11ebf167973c4a02a650b136f58982d69d6f7218665c3f6  sklearn/ensemble/_gradient_boosting.pyx
+8157e3e22d5b269a0fcc97cbb338549edb199426fb56b90bdcb63a8c32fa9046  sklearn/ensemble/_gradient_boosting.cpython-312-x86_64-linux-gnu.so
+NumPy 2.6.0.dev0 /tmp/commitkin-venv/lib/python3.12/site-packages/numpy/__init__.py
+scikit-learn 1.10.dev0 /work/commitkin-demo-scikit-learn-3cfabf6/sklearn/ensemble/_gradient_boosting.cpython-312-x86_64-linux-gnu.so
+COMMITKIN_PACKAGE {"installed": "8178987502454dd9abf1b5237fd9bee857337e3b4010195662f7ad9a7d6f053a", "artifact": "8178987502454dd9abf1b5237fd9bee857337e3b4010195662f7ad9a7d6f053a", "dependencies": "589869e430feb5d3f570b0e2933c25c153a4a9a3cc38f5a16046a47ecc602086"}
+COMMITKIN_TEST_START
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0
+collected 2 items
+sklearn/ensemble/tests/test_gradient_boosting.py:310:
+sklearn/ensemble/_gradient_boosting.pyx:189: in sklearn.ensemble._gradient_boosting.predict_stages
+E       DeprecationWarning: numpy.isfortran is deprecated. Use a.flags.fnc instead.
+sklearn/ensemble/tests/test_gradient_boosting.py:310:
+sklearn/ensemble/_gradient_boosting.pyx:189: in sklearn.ensemble._gradient_boosting.predict_stages
+E       DeprecationWarning: numpy.isfortran is deprecated. Use a.flags.fnc instead.
+FAILED sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages[csc_matrix] - DeprecationWarning: numpy.isfortran is deprecated. Use a.flags.fnc instead.
+FAILED sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages[csc_array] - DeprecationWarning: numpy.isfortran is deprecated. Use a.flags.fnc instead.
+============================== 2 failed in 0.69s ===============================
+COMMITKIN_RESULTS {"passed": 0, "failures": ["sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages[csc_matrix] call DeprecationWarning: numpy.isfortran is deprecated. Use a.flags.fnc instead.", "sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages[csc_array] call DeprecationWarning: numpy.isfortran is deprecated. Use a.flags.fnc instead."]}
+
+Recorded failure and fingerprint
+sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages[csc_array] call DeprecationWarning: numpy.isfortran is deprecated. Use a.flags.fnc instead. | sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages[csc_matrix] call DeprecationWarning: numpy.isfortran is deprecated. Use a.flags.fnc instead. [82bdc62ca8cf73be7a2d70cff2ff2aeaaee610dc69acd575cb36e4e6a26f5c37]

@@ -1,0 +1,37 @@
+Separate local Docker control | linux/amd64 | network disabled
+Consumer commitkin/demo-scikit-learn at 3cfabf6cddd529ea3ad3c3888bc0d2bae9c96c2d
+Only sklearn/ensemble/_gradient_boosting.pyx from scikit-learn PR 35304
+https://github.com/scikit-learn/scikit-learn/commit/8136d4b5c6d403243ce805d477424720fedd7a0b
+Patch SHA-256 074cdf215949e3fdbae0c8bcea9875ca5b03b5611b855782a0e7984e8805e088
+The two test file edits are excluded. The selected test is unchanged.
+We recompiled the extension from the patched checkout before running pytest.
+The local candidate wheel was reused unchanged. Its SHA-256 and the unrelated dependency fingerprint match production run 01a2b029-b107-73d0-8e3c-837c330371f6.
+python -m pytest sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages
+Selected output with pip progress and color omitted
+
+Python 3.12.16
+x86_64
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+SKLEARN_WARNINGS_AS_ERRORS=1
+e81f056ef6d52489db6445f1645f46e55b1fddc889c74d6aaea4672bca085279  sklearn/ensemble/_gradient_boosting.pyx
+88e76c6e2da4a4c72fd174153b6237e4679997d12945135854242e5d90790dee  sklearn/ensemble/_gradient_boosting.cpython-312-x86_64-linux-gnu.so
+NumPy 2.6.0.dev0 /tmp/commitkin-venv/lib/python3.12/site-packages/numpy/__init__.py
+scikit-learn 1.10.dev0 /work/commitkin-demo-scikit-learn-3cfabf6/sklearn/ensemble/_gradient_boosting.cpython-312-x86_64-linux-gnu.so
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "8178987502454dd9abf1b5237fd9bee857337e3b4010195662f7ad9a7d6f053a", "artifact": "8178987502454dd9abf1b5237fd9bee857337e3b4010195662f7ad9a7d6f053a", "dependencies": "589869e430feb5d3f570b0e2933c25c153a4a9a3cc38f5a16046a47ecc602086"}
+COMMITKIN_TEST_START
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0
+rootdir: /work/commitkin-demo-scikit-learn-3cfabf6
+configfile: pyproject.toml
+collected 2 items
+
+sklearn/ensemble/tests/test_gradient_boosting.py ..                      [100%]
+
+============================== 2 passed in 0.53s ===============================
+COMMITKIN_RESULTS {"passed": 2, "failures": []}
+exit=0
+[
+  "sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages[csc_array]",
+  "sklearn/ensemble/tests/test_gradient_boosting.py::test_check_inputs_predict_stages[csc_matrix]"
+]
